@@ -113,7 +113,7 @@ export const db = {
 
     async findTransactionByPosAndType(positionId: number, type: string): Promise<TransactionRecord | null> {
         if (isMongoConnected()) {
-            const doc = await Transaction.findOne({ positionId, type }).lean();
+            const doc = await Transaction.findOne({ positionId, type } as any).lean();
             return (doc as unknown as TransactionRecord) || null;
         }
         const store = ensureStore();

@@ -115,7 +115,7 @@ function enrichPosition(p: any) {
 
 export async function getUserPositions(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         const positions = await db.getPositionsByUser(wallet);
         res.json(positions.map(enrichPosition));
     } catch (e) {
@@ -125,7 +125,7 @@ export async function getUserPositions(req: Request, res: Response) {
 
 export async function getUserHistory(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         const txs = await db.getTransactionsByUser(wallet);
         res.json(txs);
     } catch (e) {
@@ -161,7 +161,7 @@ export async function syncStakingNow(req: Request, res: Response) {
 
 export async function getAdminNonce(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         if (wallet !== STRICT_ADMIN_WALLET) {
             return res.status(403).json({ error: "Access Restricted: You are a User, not the Protocol Administrator." });
         }
@@ -429,7 +429,7 @@ export async function getUserNFTs(req: Request, res: Response) {
 
 export async function getStakedNFTs(req: Request, res: Response) {
     try {
-        const wallet = req.params.wallet.toLowerCase();
+        const wallet = String(req.params.wallet).toLowerCase();
         const positions = (await db.getPositionsByUser(wallet)).filter((p) => !p.withdrawn);
         res.json(positions.map(enrichPosition));
     } catch (e) {

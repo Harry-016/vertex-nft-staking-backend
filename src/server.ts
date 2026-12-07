@@ -29,8 +29,8 @@ async function main() {
             serverSelectionTimeoutMS: 5000 // Timeout after 5s instead of hanging
         });
         console.log("MongoDB connected");
-    } catch (e) {
-        console.error("MongoDB connection failed (it may be paused/asleep):", e.message);
+    } catch (e: any) {
+        console.error("MongoDB connection failed (it may be paused/asleep):", e?.message || e);
         // We will continue starting the server anyway so the frontend doesn't get ECONNREFUSED
     }
 
