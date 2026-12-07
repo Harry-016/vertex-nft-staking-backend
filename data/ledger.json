@@ -1,0 +1,33 @@
+{
+  "positions": {
+    "1": {
+      "positionId": 1,
+      "user": "0x8A92eE482620685d24Ea0DB581677e9379Cd2390",
+      "collectionAddress": "0x0f0AB55BBff74417391D74752D9D174052483caA",
+      "tokenId": 2,
+      "amount": 4,
+      "planId": 1,
+      "weight": 1,
+      "reward": "40000000000000000000",
+      "startTime": 1790704404,
+      "endTime": 1790790804,
+      "withdrawn": false
+    }
+  },
+  "transactions": {
+    "onchain-stake-pos-1-0": {
+      "transactionHash": "onchain-stake-pos-1",
+      "blockNumber": 0,
+      "logIndex": 0,
+      "type": "STAKE",
+      "user": "0x8A92eE482620685d24Ea0DB581677e9379Cd2390",
+      "positionId": 1,
+      "amount": "4",
+      "timestamp": 1790704404,
+      "planId": 1
+    }
+  },
+  "indexerBlocks": {
+    "0x21a7ae9fc18c148c3f5f147e75f6e3ae8023e68b": 12289206
+  }
+}
